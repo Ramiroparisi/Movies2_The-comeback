@@ -8,20 +8,20 @@ interface MovieCardProps {
 }
 
 const MovieCard = ({ movie }: MovieCardProps) => {
-  const year = movie.anioEstreno
+  const year = movie.release_date ? movie.release_date.split('-')[0] : 'Sin fecha'
 
   return (
     <View style={styles.card}>
       <ThemedText title style={styles.tituloEstilo}>
-        {movie.titulo}
+        {movie.title}
       </ThemedText>
 
       <ThemedText style={styles.ratingEstilo}>
-        {year} · <Text style={styles.star}>★</Text> {movie.rating.toFixed(1)}
+        {year} · <Text style={styles.star}>★</Text> {movie.vote_average.toFixed(1)}
       </ThemedText>
 
       <ThemedText style={styles.desc} numberOfLines={2}>
-        {movie.descripcion}
+        {movie.overview || 'Sin resumen disponible.'}
       </ThemedText>
     </View>
   )

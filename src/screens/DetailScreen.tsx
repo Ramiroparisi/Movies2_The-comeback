@@ -1,47 +1,93 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { NativeStackScreenProps } from '@react-navigation/native-stack'
 import ThemedView from '../components/ThemedView'
 import ThemedText from '../components/ThemedText'
 import { Colors } from '../constants/Colors'
-import { peliculasMock } from '../constants/mockMovies'
 import { RootStackParamList } from '../navigation/types'
+import { fetchMovieDetails } from '../services/api'
+import { useQuery } from '@tanstack/react-query'
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Detail'>
 
+const IMAGE_URL = 'https://image.tmdb.org/t/p/w500'
+
 const DetailScreen = ({ route }: Props) => {
   const { id } = route.params
-  const movie = peliculasMock.find((m) => m.id === id)
+  const { data: movie, isLoading, isError, refetch } = useQuery({
+    queryKey: ['movie', id],
+    queryFn: () => fetchMovieDetails(id),
+  })
 
-  if (!movie) {
+  if (isLoading) {
     return (
       <ThemedView style={styles.centrar}>
-        <ThemedText>Película no encontrada</ThemedText>
+        <ActivityIndicator size="large" color={Colors.light.primaryButtonsAndTab} />
       </ThemedView>
     )
   }
 
+  if (isError || !movie) {
+    return (
+      <ThemedView style={styles.centrar}>
+        <ThemedText title style={styles.errorTitulo}>
+          No se pudo cargar la película
+        </ThemedText>
+        <ThemedText style={styles.errorTexto}>
+          Revisá tu conexión a internet e intentá de nuevo.
+        </ThemedText>
+        <Pressable
+          onPress={() => refetch()}
+          style={({ pressed }) => [styles.botonReintentar, { opacity: pressed ? 0.7 : 1 }]}
+        >
+          <ThemedText style={styles.textoBoton}>Reintentar</ThemedText>
+        </Pressable>
+      </ThemedView>
+    )
+  }
+
+  const anio = movie.release_date ? movie.release_date.split('-')[0] : 'Sin fecha'
+  const generos = movie.genres.map((g) => g.name).join(' · ')
+
   return (
     <ThemedView style={styles.container}>
       <ScrollView contentContainerStyle={styles.contenido}>
+        {movie.poster_path && (
+          <Image
+            source={{ uri: `${IMAGE_URL}${movie.poster_path}` }}
+            style={styles.poster}
+            resizeMode="cover"
+          />
+        )}
+
         <ThemedText title style={styles.tituloEstilo}>
-          {movie.titulo}
+          {movie.title}
         </ThemedText>
-        <ThemedText style={styles.anioEstilo}>{movie.anioEstreno}</ThemedText>
+        <ThemedText style={styles.anioEstilo}>
+          {anio}
+          {movie.runtime ? ` · ${movie.runtime} min` : ''}
+        </ThemedText>
 
         <View style={styles.ratingInsignia}>
           <ThemedText title style={styles.ratingTexto}>
-            <Text style={styles.estrella}>★</Text> {movie.rating.toFixed(1)} / 10
+            <Text style={styles.estrella}>★</Text> {movie.vote_average.toFixed(1)} / 10
           </ThemedText>
         </View>
 
+        {movie.tagline ? (
+          <ThemedText style={styles.tagline}>"{movie.tagline}"</ThemedText>
+        ) : null}
+
         <ThemedText title style={styles.tituloDeSeccion}>Resumen</ThemedText>
-        <ThemedText title style={styles.cuerpoSeccion}>{movie.descripcion}</ThemedText>
+        <ThemedText title style={styles.cuerpoSeccion}>
+          {movie.overview || 'Sin resumen disponible.'}
+        </ThemedText>
 
-        <ThemedText title style={styles.tituloDeSeccion}>Dirección</ThemedText>
-        <ThemedText style={styles.cuerpoSeccion}>{movie.directores.join(', ')}</ThemedText>
-
-        <ThemedText title style={styles.tituloDeSeccion}>Protagonistas</ThemedText>
-        <ThemedText style={styles.cuerpoSeccion}>{movie.protagonistas.join(', ')}</ThemedText>
+        {generos ? (
+          <>
+            <ThemedText title style={styles.tituloDeSeccion}>Géneros</ThemedText>
+            <ThemedText style={styles.cuerpoSeccion}>{generos}</ThemedText>
+          </>
+        ) : null}
       </ScrollView>
     </ThemedView>
   )
@@ -57,9 +103,16 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 24,
   },
   contenido: {
     padding: 16,
+  },
+  poster: {
+    width: '100%',
+    aspectRatio: 2 / 3,
+    borderRadius: 12,
+    marginBottom: 16,
   },
   tituloEstilo: {
     fontSize: 26,
@@ -85,6 +138,10 @@ const styles = StyleSheet.create({
   estrella: {
     color: Colors.light.ratingStar,
   },
+  tagline: {
+    fontStyle: 'italic',
+    marginTop: 14,
+  },
   tituloDeSeccion: {
     fontSize: 16,
     fontWeight: 'bold',
@@ -94,5 +151,25 @@ const styles = StyleSheet.create({
   cuerpoSeccion: {
     fontSize: 15,
     lineHeight: 22,
+  },
+  errorTitulo: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  errorTexto: {
+    marginTop: 8,
+    marginBottom: 20,
+    textAlign: 'center',
+  },
+  botonReintentar: {
+    backgroundColor: Colors.light.primaryButtonsAndTab,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+  },
+  textoBoton: {
+    color: Colors.light.primaryTextOverButton,
+    fontWeight: 'bold',
   },
 })

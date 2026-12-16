@@ -1,6 +1,6 @@
 import { Movie } from "../types/movie.js";
 
-const peliculasMock: Movie[] = [
+export const peliculasMock: Movie[] = [
   {
     id: 1,
     titulo: "Interestellar",

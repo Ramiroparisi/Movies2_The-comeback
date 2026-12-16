@@ -17,15 +17,17 @@ const HomeScreen = () => {
       <FlatList
         data={peliculasMock}
         keyExtractor={(item) => item.id.toString()}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={styles.lista}
         ListHeaderComponent={
-          <ThemedText title style={styles.heading}>
+          <ThemedText title style={styles.encabezado}>
             Catálogo
           </ThemedText>
         }
         renderItem={({ item }) => (
           <Pressable
-            onPress={() => navigation.navigate('Detail', { id: item.id })}
+            onPress={() => navigation.navigate('Detail', {
+               id: item.id 
+              })}
             style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
           >
             <MovieCard movie={item} />
@@ -42,10 +44,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  list: {
+  lista: {
     padding: 16,
   },
-  heading: {
+  encabezado: {
     fontSize: 28,
     fontWeight: 'bold',
     marginBottom: 16,

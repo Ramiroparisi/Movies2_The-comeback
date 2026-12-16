@@ -18,6 +18,16 @@
 
 ## Hito 2
 
+[ ] Hay tabs abajo con Inicio y Ajustes.
+
+[ ] Tocar un ítem abre su Detalle, que recibe el id por parámetro de navegación y muestra sus datos.
+
+[ ] El botón atrás, el de la pantalla y el de Android, vuelve a la lista.
+
+[ ] La lista usa FlatList, no un map adentro de un ScrollView.
+
+[ ] Los parámetros de cada pantalla están tipados con TypeScript.
+
 ## Hito 3
 
 ## Hito 4

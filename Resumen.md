@@ -1829,3 +1829,17 @@ enum Direction {
 ## useEffect
 
 # Conceptos base --> Documento de arquitectura
+
+# TanStack Query
+
+Me ayuda teniendo muchos datos, como estados, por defecto. Loading, error, status. Los datos son el retorno más importante de useQuery.
+
+Así que en vez de llamar. Query a una const, la declaro como {data} con esto le indicamos qué es lo que queremos.
+
+Puedo pasar un {data, isFetching, refetch} para luego agregarle a un botón la función refetch() a la propiedad onClick. El isFetching lo agrego a una view para que cada vez que se esté cargando aparezca el indicador de carga.
+
+isFetching -> se usa siempre que la función de la consulta se está ejecutando.
+isPending -> se usa cuando no hay datos en caché.
+isLoading -> se usa cuando se ejecuta por primera vez.
+
+Todo se organiza en un solo hook, que es useQuery. No necesito hacer useState por cada estado como Loading, error, etc.

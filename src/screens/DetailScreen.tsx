@@ -5,7 +5,7 @@ import ThemedText from '../components/ThemedText'
 import { Colors } from '../constants/Colors'
 import { RootStackParamList } from '../navigation/types'
 import { fetchMovieDetails } from '../services/api'
-import useFetch from '../services/useFetch'
+import { useQuery } from '@tanstack/react-query'
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Detail'>
 
@@ -13,9 +13,12 @@ const IMAGE_URL = 'https://image.tmdb.org/t/p/w500'
 
 const DetailScreen = ({ route }: Props) => {
   const { id } = route.params
-  const { data: movie, loading, error, refetch } = useFetch(() => fetchMovieDetails(id))
+  const { data: movie, isLoading, isError, refetch } = useQuery({
+    queryKey: ['movie', id],
+    queryFn: () => fetchMovieDetails(id),
+  })
 
-  if (loading) {
+  if (isLoading) {
     return (
       <ThemedView style={styles.centrar}>
         <ActivityIndicator size="large" color={Colors.light.primaryButtonsAndTab} />
@@ -23,7 +26,7 @@ const DetailScreen = ({ route }: Props) => {
     )
   }
 
-  if (error || !movie) {
+  if (isError || !movie) {
     return (
       <ThemedView style={styles.centrar}>
         <ThemedText title style={styles.errorTitulo}>
@@ -33,7 +36,7 @@ const DetailScreen = ({ route }: Props) => {
           Revisá tu conexión a internet e intentá de nuevo.
         </ThemedText>
         <Pressable
-          onPress={refetch}
+          onPress={() => refetch()}
           style={({ pressed }) => [styles.botonReintentar, { opacity: pressed ? 0.7 : 1 }]}
         >
           <ThemedText style={styles.textoBoton}>Reintentar</ThemedText>

@@ -30,19 +30,19 @@
 
 ## Hito 3
 
-[ ] La lista de Inicio viene de la API.
+[x] La lista de Inicio viene de la API.
 
-[ ] El Detalle pide su propio dato por id: no recibe el objeto entero por parámetro.
+[x] El Detalle pide su propio dato por id: no recibe el objeto entero por parámetro.
 
-[ ] Mientras carga, se ve un indicador de carga.
+[x] Mientras carga, se ve un indicador de carga.
 
-[ ] Si falla (probalo cortando internet en el emulador), se ve un mensaje y un botón "Reintentar" que funciona.
+[x] Si falla (probalo cortando internet en el emulador), se ve un mensaje y un botón "Reintentar" que funciona.
 
-[ ] Si la API devuelve una lista vacía, se ve un mensaje que lo dice.
+[x] Si la API devuelve una lista vacía, se ve un mensaje que lo dice.
 
-[ ] Deslizar la lista hacia abajo la actualiza.
+[] Deslizar la lista hacia abajo la actualiza.
 
-[ ] Las respuestas de la API tienen sus tipos de TypeScript. No hay ningún any.
+[x] Las respuestas de la API tienen sus tipos de TypeScript. No hay ningún any.
 
 ## Hito 4
 

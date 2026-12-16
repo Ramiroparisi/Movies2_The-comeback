@@ -1,30 +1,25 @@
-import { StyleSheet, FlatList, Pressable, ActivityIndicator } from 'react-native'
+import { StyleSheet, FlatList, Pressable, ActivityIndicator, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
+import { useQuery } from '@tanstack/react-query'
 import ThemedText from '../components/ThemedText'
 import ThemedView from '../components/ThemedView'
 import MovieCard from '../components/MovieCard'
 import { Colors } from '../constants/Colors'
-
-// import { peliculasMock } from '../constants/mockMovies'
 import { RootStackParamList } from '../navigation/types'
 import { fetchMovies } from '../services/api'
-import useFetch from '../services/useFetch'
-
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>
 
 const HomeScreen = () => {
   const navigation = useNavigation<Navigation>()
 
-  const { 
-    data: movies, 
-    loading, 
-    error, 
-    refetch 
-  } = useFetch(() => fetchMovies())
+  const { data: movies, isLoading, isError, refetch, isRefetching } = useQuery({
+    queryKey: ['movies'],
+    queryFn: () => fetchMovies(),
+  })
 
-  if (loading && !movies) {
+  if (isLoading) {
     return (
       <ThemedView style={styles.centered}>
         <ActivityIndicator size="large" color={Colors.light.primaryButtonsAndTab} />
@@ -32,20 +27,20 @@ const HomeScreen = () => {
     )
   }
 
-  if (error) {
-    return(
+  if (isError) {
+    return (
       <ThemedView style={styles.centered}>
         <ThemedText title style={styles.errorTitulo}>
           No se pudieron cargar las películas
         </ThemedText>
         <ThemedText style={styles.errorTexto}>
-          Revisá tu conexión.
+          Revisá tu conexión a internet e intentá de nuevo.
         </ThemedText>
         <Pressable
-          onPress={refetch}
+          onPress={() => refetch()}
           style={({ pressed }) => [styles.botonReintentar, { opacity: pressed ? 0.7 : 1 }]}
         >
-          <ThemedText style={styles.botonReintentar}>Reintentar</ThemedText>
+          <ThemedText style={styles.retryText}>Reintentar</ThemedText>
         </Pressable>
       </ThemedView>
     )
@@ -57,21 +52,21 @@ const HomeScreen = () => {
         data={movies ?? []}
         keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.lista}
+        refreshing={isRefetching}
+        onRefresh={refetch}
         ListHeaderComponent={
           <ThemedText title style={styles.encabezado}>
             Catálogo
           </ThemedText>
         }
         ListEmptyComponent={
-          <ThemedView style={styles.empty}>
+          <View style={styles.empty}>
             <ThemedText>No hay películas para mostrar.</ThemedText>
-          </ThemedView>
+          </View>
         }
         renderItem={({ item }) => (
           <Pressable
-            onPress={() => navigation.navigate('Detail', {
-               id: item.id 
-              })}
+            onPress={() => navigation.navigate('Detail', { id: item.id })}
             style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
           >
             <MovieCard movie={item} />

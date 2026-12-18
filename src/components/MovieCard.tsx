@@ -2,6 +2,8 @@ import { StyleSheet, Text, View } from 'react-native'
 import ThemedText from './ThemedText'
 import { Colors } from '../constants/Colors'
 import { Movie } from '../types/movie'
+import FavoriteButton from './FavoriteButton'
+import ThemedView from './ThemedView'
 
 interface MovieCardProps {
   movie: Movie
@@ -11,19 +13,26 @@ const MovieCard = ({ movie }: MovieCardProps) => {
   const year = movie.release_date ? movie.release_date.split('-')[0] : 'Sin fecha'
 
   return (
-    <View style={styles.card}>
-      <ThemedText title style={styles.tituloEstilo}>
-        {movie.title}
-      </ThemedText>
+    <ThemedView style={styles.card}>
+      <ThemedView style={styles.fila}>
+        <ThemedView style={styles.info}>
+          <ThemedText title style={styles.tituloEstilo}>
+            {movie.title}
+          </ThemedText>
 
-      <ThemedText style={styles.ratingEstilo}>
-        {year} · <Text style={styles.star}>★</Text> {movie.vote_average.toFixed(1)}
-      </ThemedText>
+          <ThemedText style={styles.ratingEstilo}>
+            {year} · <Text style={styles.star}>★</Text> {movie.vote_average.toFixed(1)}
+          </ThemedText>
+        </ThemedView>
 
+        <FavoriteButton movieId={movie.id} />
+      </ThemedView>
+        
       <ThemedText style={styles.desc} numberOfLines={2}>
         {movie.overview || 'Sin resumen disponible.'}
       </ThemedText>
-    </View>
+
+    </ThemedView>
   )
 }
 
@@ -52,6 +61,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
   },
+  fila: {
+  flexDirection: 'row',
+  alignItems: 'flex-start',
+  gap: 12,
+},
+info: {
+  flex: 1,
+},
 })
 
 export default MovieCard

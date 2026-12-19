@@ -4,6 +4,7 @@ import HomeScreen from '../screens/HomeScreen'
 import SettingsScreen from '../screens/SettingsScreen'
 import { Colors } from '../constants/Colors'
 import { TabParamList } from './types'
+import FavoritesScreen from '../screens/FavoritesScreen'
 
 const Tab = createBottomTabNavigator<TabParamList>()
 
@@ -24,6 +25,16 @@ const TabNavigator = () => {
           headerShown: false,
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home-outline" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Favorites"
+        component={FavoritesScreen}
+        options={{
+          title: 'Favoritos',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="star-outline" color={color} size={size} />
           ),
         }}
       />

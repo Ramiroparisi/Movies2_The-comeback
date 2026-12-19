@@ -6,6 +6,7 @@ import { Colors } from '../constants/Colors'
 import { RootStackParamList } from '../navigation/types'
 import { fetchMovieDetails } from '../services/api'
 import { useQuery } from '@tanstack/react-query'
+import FavoriteButton from '../components/FavoriteButton'
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Detail'>
 
@@ -58,10 +59,12 @@ const DetailScreen = ({ route }: Props) => {
             resizeMode="cover"
           />
         )}
-
-        <ThemedText title style={styles.tituloEstilo}>
-          {movie.title}
-        </ThemedText>
+        <ThemedView style={styles.filaTitulo}>
+          <ThemedText title style={[styles.tituloEstilo, styles.tituloFlex]}>
+            {movie.title}
+          </ThemedText>
+          <FavoriteButton movieId={movie.id} size={30} />
+        </ThemedView>
         <ThemedText style={styles.anioEstilo}>
           {anio}
           {movie.runtime ? ` · ${movie.runtime} min` : ''}
@@ -118,6 +121,14 @@ const styles = StyleSheet.create({
     fontSize: 26,
     fontWeight: 'bold',
   },
+  filaTitulo: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: 12,
+  },
+  tituloFlex: {
+  flex: 1,
+},
   anioEstilo: {
     fontSize: 13,
     marginTop: 4,

@@ -46,25 +46,25 @@
 
 ## Hito 4
 
-[ ] Marcar un favorito en el Detalle se ve al instante en Inicio y en Favoritos, sin recargar nada.
+[x] Marcar un favorito en el Detalle se ve al instante en Inicio y en Favoritos, sin recargar nada.
 
-[ ] Se puede desmarcar desde cualquiera de las tres pantallas.
+[x] Se puede desmarcar desde cualquiera de las tres pantallas.
 
-[ ] Si no hay favoritos, la tab muestra un mensaje que invita a agregar.
+[x] Si no hay favoritos, la tab muestra un mensaje que invita a agregar.
 
-[ ] Ningún componente recibe los favoritos por props solo para pasárselos a un hijo.
+[x] Ningún componente recibe los favoritos por props solo para pasárselos a un hijo.
 
-[ ] En la PR, explicá con tus palabras por qué no alcanzaba con useState.
+[x] En la PR, explicá con tus palabras por qué no alcanzaba con useState.
 
 ## Hito 5
 
-[ ] Marcás favoritos, cerrás la app del todo (deslizándola en recientes), la abrís y siguen ahí.
+[x] Marcás favoritos, cerrás la app del todo (deslizándola en recientes), la abrís y siguen ahí.
 
-[ ] Al abrir la app no se ve un instante de "no hay favoritos" antes de que carguen los guardados.
+[x] Al abrir la app no se ve un instante de "no hay favoritos" antes de que carguen los guardados.
 
-[ ] En Ajustes hay un botón "Borrar favoritos" que pide confirmación antes de borrar.
+[x] En Ajustes hay un botón "Borrar favoritos" que pide confirmación antes de borrar.
 
-[ ] En la PR, contá qué pasaría si lo guardado tiene una forma vieja (por ejemplo, después de cambiar la store). No hace falta resolverlo, sí pensarlo.
+[x] En la PR, contá qué pasaría si lo guardado tiene una forma vieja (por ejemplo, después de cambiar la store). No hace falta resolverlo, sí pensarlo.
 
 ## Hito 6
 

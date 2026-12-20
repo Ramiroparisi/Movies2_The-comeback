@@ -35,23 +35,26 @@ const FavoritesScreen = () => {
 
   const refetchAll = () => results.forEach((r) => r.refetch())
 
+  const hasHydrated = useFavoritesStore((s) => s.hasHydrated)
+
+  if (!hasHydrated) {
+  return (
+    <ThemedView style={styles.centered}>
+      <ActivityIndicator size="large" color={Colors.light.primaryButtonsAndTab} />
+    </ThemedView>
+  )
+}
+
   if (favorites.length === 0) {
     return (
       <ThemedView style={styles.centered} safe={true}>
-        <Ionicons name="heart-outline" size={48} color={Colors.light.textSecondary} />
         <ThemedText title style={styles.vacioTitulo}>
           Todavía no tenés favoritos
         </ThemedText>
         <ThemedText style={styles.vacioTexto}>
           Tocá el corazón de una película para guardarla acá.
         </ThemedText>
-        <Pressable
-          onPress={() => navigation.navigate('Tabs', { screen: 'Home' })}
-          style={({ pressed }) => [styles.boton, { opacity: pressed ? 0.7 : 1 }]}
-        >
-          <ThemedText style={styles.textoBoton}>Explorar películas</ThemedText>
-        </Pressable>
-      </ThemedView>
+     </ThemedView>
     )
   }
 

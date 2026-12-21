@@ -2,6 +2,7 @@ import { Pressable } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { useFavoritesStore } from '../store/useFavoritesMovies'
 import { Colors } from '../constants/Colors'
+import { useTheme } from '../context/themeContext'
 
 interface FavoriteButtonProps {
   movieId: number
@@ -9,6 +10,8 @@ interface FavoriteButtonProps {
 }
 
 const FavoriteButton = ({ movieId, size = 24 }: FavoriteButtonProps) => {
+  const { theme } = useTheme()
+  const colors = Colors[theme]
   const isFavorite = useFavoritesStore((s) => s.favorites.includes(movieId))
   const toggleFavorite = useFavoritesStore((s) => s.toggleFavorite)
 
@@ -23,7 +26,7 @@ const FavoriteButton = ({ movieId, size = 24 }: FavoriteButtonProps) => {
       <Ionicons
         name={isFavorite ? 'heart' : 'heart-outline'}
         size={size}
-        color={isFavorite ? Colors.light.primaryButtonsAndTab : Colors.light.textSecondary}
+        color={isFavorite ? colors.primaryButtonsAndTab : colors.textSecondary}
       />
     </Pressable>
   )

@@ -3,6 +3,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack'
 import ThemedView from '../components/ThemedView'
 import ThemedText from '../components/ThemedText'
 import { Colors } from '../constants/Colors'
+import { useTheme } from '../context/themeContext'
 import { RootStackParamList } from '../navigation/types'
 import { fetchMovieDetails } from '../services/api'
 import { useQuery } from '@tanstack/react-query'
@@ -14,6 +15,8 @@ const IMAGE_URL = 'https://image.tmdb.org/t/p/w500'
 
 const DetailScreen = ({ route }: Props) => {
   const { id } = route.params
+  const { theme } = useTheme()
+  const colors = Colors[theme]
   const { data: movie, isLoading, isError, refetch } = useQuery({
     queryKey: ['movie', id],
     queryFn: () => fetchMovieDetails(id),
@@ -22,7 +25,7 @@ const DetailScreen = ({ route }: Props) => {
   if (isLoading) {
     return (
       <ThemedView style={styles.centrar}>
-        <ActivityIndicator size="large" color={Colors.light.primaryButtonsAndTab} />
+        <ActivityIndicator size="large" color={colors.primaryButtonsAndTab} />
       </ThemedView>
     )
   }
@@ -38,9 +41,9 @@ const DetailScreen = ({ route }: Props) => {
         </ThemedText>
         <Pressable
           onPress={() => refetch()}
-          style={({ pressed }) => [styles.botonReintentar, { opacity: pressed ? 0.7 : 1 }]}
+          style={({ pressed }) => [styles.botonReintentar, { backgroundColor: colors.primaryButtonsAndTab, opacity: pressed ? 0.7 : 1 }]}
         >
-          <ThemedText style={styles.textoBoton}>Reintentar</ThemedText>
+          <ThemedText style={[styles.textoBoton, { color: colors.primaryTextOverButton }]}>Reintentar</ThemedText>
         </Pressable>
       </ThemedView>
     )
@@ -70,9 +73,9 @@ const DetailScreen = ({ route }: Props) => {
           {movie.runtime ? ` · ${movie.runtime} min` : ''}
         </ThemedText>
 
-        <View style={styles.ratingInsignia}>
+        <View style={[styles.ratingInsignia, { backgroundColor: colors.cardBackground, borderColor: colors.border }]}>
           <ThemedText title style={styles.ratingTexto}>
-            <Text style={styles.estrella}>★</Text> {movie.vote_average.toFixed(1)} / 10
+            <Text style={{ color: colors.ratingStar }}>★</Text> {movie.vote_average.toFixed(1)} / 10
           </ThemedText>
         </View>
 
@@ -136,18 +139,13 @@ const styles = StyleSheet.create({
   },
   ratingInsignia: {
     alignSelf: 'flex-start',
-    backgroundColor: Colors.light.cardBackground,
     borderWidth: 1,
-    borderColor: Colors.light.border,
     borderRadius: 8,
     paddingVertical: 6,
     paddingHorizontal: 10,
   },
   ratingTexto: {
     fontSize: 13,
-  },
-  estrella: {
-    color: Colors.light.ratingStar,
   },
   tagline: {
     fontStyle: 'italic',
@@ -174,13 +172,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   botonReintentar: {
-    backgroundColor: Colors.light.primaryButtonsAndTab,
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 8,
   },
   textoBoton: {
-    color: Colors.light.primaryTextOverButton,
     fontWeight: 'bold',
   },
 })

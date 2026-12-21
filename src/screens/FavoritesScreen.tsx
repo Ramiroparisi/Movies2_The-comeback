@@ -7,6 +7,7 @@ import ThemedText from '../components/ThemedText'
 import ThemedView from '../components/ThemedView'
 import MovieCard from '../components/MovieCard'
 import { Colors } from '../constants/Colors'
+import { useTheme } from '../context/themeContext'
 import { RootStackParamList } from '../navigation/types'
 import { fetchMovieDetails } from '../services/api'
 import { useFavoritesStore } from '../store/useFavoritesMovies'
@@ -16,6 +17,8 @@ type Navigation = NativeStackNavigationProp<RootStackParamList>
 
 const FavoritesScreen = () => {
   const navigation = useNavigation<Navigation>()
+  const { theme } = useTheme()
+  const colors = Colors[theme]
   const favorites = useFavoritesStore((s) => s.favorites)
 
   const results = useQueries({
@@ -40,14 +43,14 @@ const FavoritesScreen = () => {
   if (!hasHydrated) {
   return (
     <ThemedView style={styles.centered}>
-      <ActivityIndicator size="large" color={Colors.light.primaryButtonsAndTab} />
+      <ActivityIndicator size="large" color={colors.primaryButtonsAndTab} />
     </ThemedView>
   )
 }
 
   if (favorites.length === 0) {
     return (
-      <ThemedView style={styles.centered} safe={true}>
+      <ThemedView style={styles.centered}>
         <ThemedText title style={styles.vacioTitulo}>
           Todavía no tenés favoritos
         </ThemedText>
@@ -61,7 +64,7 @@ const FavoritesScreen = () => {
   if (isLoading && movies.length === 0) {
     return (
       <ThemedView style={styles.centered}>
-        <ActivityIndicator size="large" color={Colors.light.primaryButtonsAndTab} />
+        <ActivityIndicator size="large" color={colors.primaryButtonsAndTab} />
       </ThemedView>
     )
   }
@@ -77,16 +80,16 @@ const FavoritesScreen = () => {
         </ThemedText>
         <Pressable
           onPress={refetchAll}
-          style={({ pressed }) => [styles.boton, { opacity: pressed ? 0.7 : 1 }]}
+          style={({ pressed }) => [styles.boton, { backgroundColor: colors.primaryButtonsAndTab, opacity: pressed ? 0.7 : 1 }]}
         >
-          <ThemedText style={styles.textoBoton}>Reintentar</ThemedText>
+          <ThemedText style={[styles.textoBoton, { color: colors.primaryTextOverButton }]}>Reintentar</ThemedText>
         </Pressable>
       </ThemedView>
     )
   }
 
   return (
-    <ThemedView style={styles.container} safe={true}>
+    <ThemedView style={styles.container}>
       <FlatList
         data={movies}
         keyExtractor={(item) => item.id.toString()}
@@ -100,7 +103,7 @@ const FavoritesScreen = () => {
         }
         ListFooterComponent={
           isLoading ? (
-            <ActivityIndicator color={Colors.light.primaryButtonsAndTab} style={styles.footer} />
+            <ActivityIndicator color={colors.primaryButtonsAndTab} style={styles.footer} />
           ) : undefined
         }
         renderItem={({ item }) => (
@@ -158,13 +161,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   boton: {
-    backgroundColor: Colors.light.primaryButtonsAndTab,
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 8,
   },
   textoBoton: {
-    color: Colors.light.primaryTextOverButton,
     fontWeight: 'bold',
   },
   footer: {

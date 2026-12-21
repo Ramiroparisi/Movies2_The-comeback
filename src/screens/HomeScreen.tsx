@@ -6,6 +6,7 @@ import ThemedText from '../components/ThemedText'
 import ThemedView from '../components/ThemedView'
 import MovieCard from '../components/MovieCard'
 import { Colors } from '../constants/Colors'
+import { useTheme } from '../context/themeContext'
 import { RootStackParamList } from '../navigation/types'
 import { fetchMovies } from '../services/api'
 
@@ -13,6 +14,8 @@ type Navigation = NativeStackNavigationProp<RootStackParamList>
 
 const HomeScreen = () => {
   const navigation = useNavigation<Navigation>()
+  const { theme } = useTheme()
+  const colors = Colors[theme]
 
   const { data: movies, isLoading, isError, refetch, isRefetching } = useQuery({
     queryKey: ['movies'],
@@ -22,7 +25,7 @@ const HomeScreen = () => {
   if (isLoading) {
     return (
       <ThemedView style={styles.centered}>
-        <ActivityIndicator size="large" color={Colors.light.primaryButtonsAndTab} />
+        <ActivityIndicator size="large" color={colors.primaryButtonsAndTab} />
       </ThemedView>
     )
   }
@@ -38,16 +41,16 @@ const HomeScreen = () => {
         </ThemedText>
         <Pressable
           onPress={() => refetch()}
-          style={({ pressed }) => [styles.botonReintentar, { opacity: pressed ? 0.7 : 1 }]}
+          style={({ pressed }) => [styles.botonReintentar, { backgroundColor: colors.primaryButtonsAndTab, opacity: pressed ? 0.7 : 1 }]}
         >
-          <ThemedText style={styles.retryText}>Reintentar</ThemedText>
+          <ThemedText style={[styles.retryText, { color: colors.primaryTextOverButton }]}>Reintentar</ThemedText>
         </Pressable>
       </ThemedView>
     )
   }
 
   return (
-    <ThemedView style={styles.container} safe={true}>
+    <ThemedView style={styles.container}>
       <FlatList
         data={movies ?? []}
         keyExtractor={(item) => item.id.toString()}
@@ -108,13 +111,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   botonReintentar: {
-    backgroundColor: Colors.light.primaryButtonsAndTab,
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 8,
   },
   retryText: {
-    color: Colors.light.primaryTextOverButton,
     fontWeight: 'bold',
   },
   empty: {

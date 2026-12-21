@@ -10,4 +10,17 @@ export const Colors = {
     primaryTextOverButton: '#FFFFFF',
     ratingStar: '#F5B301',
     error: '#D93025',
-  }}
+  },
+  dark: {
+    screenBackground: '#0F0F14',
+    cardBackground: '#1B1B23',
+    title: '#F4F4F8',
+    text: '#E2E2EA',
+    textSecondary: '#9A9AAB',
+    border: '#2C2C38',
+    primaryButtonsAndTab: '#FF2D38',
+    primaryTextOverButton: '#FFFFFF',
+    ratingStar: '#FFC53D',
+    error: '#F2564B',
+  },
+}

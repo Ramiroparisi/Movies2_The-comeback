@@ -80,10 +80,10 @@
 
 ## Hito 8
 
-[ ] El APK se instala en un teléfono Android real. Si no conseguís uno, en el emulador.
+[x] El APK se instala en un teléfono Android real. Si no conseguís uno, en el emulador.
 
-[ ] La app instalada tiene su nombre y su ícono, no los de Expo.
+[x] La app instalada tiene su nombre y su ícono, no los de Expo.
 
-[ ] Todo lo de los hitos anteriores funciona en la build igual que en desarrollo.
+[x] Todo lo de los hitos anteriores funciona en la build igual que en desarrollo.
 
-[ ] El link de descarga de la build está en el README.
+[x] El link de descarga de la build está en el README.

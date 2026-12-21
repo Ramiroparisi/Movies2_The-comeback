@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Movies 2: The comeback",
+    "name": "Movies 2",
     "slug": "Movies2_The-comeback",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,6 +10,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.ramiroparisi.movies2",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -20,6 +21,16 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "66fe82c2-c932-4bb2-96f5-da9fc084593f"
+      }
+    },
+    "owner": "ramiroparisi",
+    "plugins": [
+      "expo-splash-screen",
+      "expo-font"
+    ]
   }
 }

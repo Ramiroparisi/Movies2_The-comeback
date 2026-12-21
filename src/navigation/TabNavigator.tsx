@@ -5,16 +5,22 @@ import SettingsScreen from '../screens/SettingsScreen'
 import { Colors } from '../constants/Colors'
 import { TabParamList } from './types'
 import FavoritesScreen from '../screens/FavoritesScreen'
+import ThemeToggleButton from '../components/ThemeToggleButton'
+import { useTheme } from '../context/themeContext'
 
 const Tab = createBottomTabNavigator<TabParamList>()
 
 const TabNavigator = () => {
+  const { theme } = useTheme()
+  const colors = Colors[theme]
+
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarActiveTintColor: Colors.light.primaryButtonsAndTab,
-        tabBarInactiveTintColor: Colors.light.textSecondary,
-        tabBarStyle: { backgroundColor: Colors.light.cardBackground },
+        tabBarActiveTintColor: colors.primaryButtonsAndTab,
+        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarStyle: { backgroundColor: colors.cardBackground },
+        headerRight: () => <ThemeToggleButton />,
       }}
     >
       <Tab.Screen
@@ -22,7 +28,6 @@ const TabNavigator = () => {
         component={HomeScreen}
         options={{
           title: 'Inicio',
-          headerShown: false,
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home-outline" color={color} size={size} />
           ),

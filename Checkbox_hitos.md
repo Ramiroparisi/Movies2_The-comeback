@@ -70,6 +70,14 @@
 
 ## Hito 7
 
+[x] Por defecto sigue el tema del sistema (useColorScheme).
+
+[x] En Ajustes se puede elegir Claro, Oscuro o Sistema, y la elección se guarda.
+
+[x] No queda ningún color escrito a mano en las pantallas: buscá # en el código.
+
+[x] La barra de estado se lee bien en los dos temas.
+
 ## Hito 8
 
 [ ] El APK se instala en un teléfono Android real. Si no conseguís uno, en el emulador.
